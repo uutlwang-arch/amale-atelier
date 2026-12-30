@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amale Atelier | BE-YOU-TIFUL</title>
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif}
+body{margin:0;background:#7c4040;color:#3c1e1e}
+header{text-align:center;padding:20px}
+nav a{color:#ffd78c;margin:0 14px;text-decoration:none;font-weight:bold}
+.logo3d{perspective:800px;padding:30px 10px 15px}
+.wave{margin:0;font-family:Georgia,serif;font-size:48px;letter-spacing:2px}
+.wave span{display:inline-block;background:linear-gradient(180deg,#fff3c4,#ffd78c 45%,#b8860b 55%,#ffe9a8);-webkit-background-clip:text;background-clip:text;color:transparent;animation:wave 2.2s ease-in-out infinite}
+.wave span:nth-child(2){animation-delay:.1s}.wave span:nth-child(3){animation-delay:.2s}.wave span:nth-child(4){animation-delay:.3s}.wave span:nth-child(5){animation-delay:.4s}.wave span:nth-child(6){animation-delay:.5s}.wave span:nth-child(7){animation-delay:.6s}.wave span:nth-child(8){animation-delay:.7s}.wave span:nth-child(9){animation-delay:.8s}.wave span:nth-child(10){animation-delay:.9s}.wave span:nth-child(11){animation-delay:1s}.wave span:nth-child(12){animation-delay:1.1s}.wave span:nth-child(13){animation-delay:1.2s}
+.logo3d p{margin:10px 0 0;color:#ffd78c;letter-spacing:6px;font-weight:bold;animation:fadeFlip 3s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateY(0) rotateX(0deg)}50%{transform:translateY(-16px) rotateX(25deg) scale(1.08)}}
+@keyframes fadeFlip{0%,100%{opacity:1}50%{opacity:.5;letter-spacing:9px}}
+.hero{text-align:center;color:white;padding:10px 20px 30px}.hero h1{color:#ffd78c;margin:5px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;padding:25px;max-width:1100px;margin:auto}
+.card{background:#fffbf8;border-radius:28px;padding:16px;text-align:center;box-shadow:20px 20px 35px rgba(0,0,0,.45);transition:transform .2s;transform-style:preserve-3d}
+.card img{width:100%;height:auto;object-fit:contain;border-radius:20px;transform:translateZ(50px)}
+.sizes{color:#7c4040;font-weight:bold;margin:4px}
+.price{font-size:28px;font-weight:bold;color:#7c4040;margin:6px}
+.order{display:block;background:#25D366;color:white;padding:14px;border-radius:18px;text-decoration:none;font-weight:bold}
+.social{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;padding:25px;max-width:1100px;margin:auto}
+.social a{color:white;text-align:center;padding:18px 5px;border-radius:18px;text-decoration:none;font-weight:bold}
+.tiktok{background:#000}.whatsapp{background:#25D366}.facebook{background:#1877F2}
+footer{text-align:center;color:#ffd78c;padding:25px}
+.float{position:fixed;right:18px;bottom:18px;background:#25D366;color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;text-decoration:none;z-index:9}
+</style></head><body>
+<header>
+<div class="logo3d">
+<h1 class="wave"><span>A</span><span>m</span><span>a</span><span>l</span><span>e</span><span>&nbsp;</span><span>A</span><span>t</span><span>e</span><span>l</span><span>i</span><span>e</span><span>r</span></h1>
+<p>BE-YOU-TIFUL</p></div>
+<nav><a href="#">Home</a><a href="#shop">Shop</a><a href="#contact">Contact</a></nav>
+</header>
+<section class="hero"><h1>Dresses from P50</h1><p>Sizes: Small - Medium • Tap a dress to see it in 3D</p></section>
+<main class="grid" id="shop"></main>
+<section class="social" id="contact">
+<a class="tiktok" href="https://www.tiktok.com/@amale_atelier?_r=1&_t=ZS-9CfYWxrsJQf" target="_blank">TikTok<br>@amale_atelier</a>
+<a class="whatsapp" href="https://wa.me/26775740111" target="_blank">WhatsApp<br>75740111</a>
+<a class="facebook" href="https://www.facebook.com/share/1hCjegp6Ru/" target="_blank">Facebook<br>Amale Atelier</a>
+</section>
+<footer>Amale Atelier • BE-YOU-TIFUL • WhatsApp 75740111 / 76918377</footer>
+<a class="float" href="https://wa.me/26775740111">💬</a>
+<script>
+const dresses=[
+["Long Sleeve Midi","P75","dress6.jpg"],["Halter Maxi Dress","P150","dress3.jpg"],
+["Tie-Shoulder Mini","P50","dress2.jpg"],["Cut-Out Midi","P75","dress4.jpg"],
+["Open-Back Midi","P150","dress7.jpg"],["Cut out mini pink","P50","dress1.jpg"],
+["Tie-Waist Mini","P50","dress5.jpg"],["Side Cut-Out Midi","P75","dress8.jpg"]];
+document.getElementById("shop").innerHTML=dresses.map(d=>`
+<div class="card" onmousemove="tilt(event,this)" ontouchmove="tilt(event.touches[0],this)" onmouseleave="this.style.transform='none'">
+<img src="${d[2]}" alt="${d[0]}"><h3>${d[0]}</h3>
+<p class="sizes">Sizes: Small - Medium</p><p class="price">${d[1]}</p>
+<a class="order" target="_blank" href="https://wa.me/26775740111?text=${encodeURIComponent('Hi Amale Atelier, I want the '+d[0]+' '+d[1]+'. My size and colour is: ')}">Order Now</a>
+</div>`).join("");
+function tilt(e,el){let r=el.getBoundingClientRect();let x=(e.clientX-r.left)/r.width-.5;let y=(e.clientY-r.top)/r.height-.5;
+el.style.transform=`perspective(750px) rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.05)`;}
+</script></body></html>
