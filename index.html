@@ -16,8 +16,8 @@ nav a{color:#ffd78c;margin:0 14px;text-decoration:none;font-weight:bold}
 @keyframes fadeFlip{0%,100%{opacity:1}50%{opacity:.5;letter-spacing:9px}}
 .hero{text-align:center;color:white;padding:10px 20px 30px}.hero h1{color:#ffd78c;margin:5px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;padding:25px;max-width:1100px;margin:auto}
-.card{background:#fffbf8;border-radius:28px;padding:16px;text-align:center;box-shadow:20px 20px 35px rgba(0,0,0,.45);transition:transform .2s;transform-style:preserve-3d}
-.card img{width:100%;height:auto;object-fit:contain;border-radius:20px;transform:translateZ(50px)}
+.card{background:#fffbf8;border-radius:28px;padding:16px;text-align:center;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.card img{width:100%;height:auto;object-fit:contain;border-radius:20px}
 .sizes{color:#7c4040;font-weight:bold;margin:4px}
 .price{font-size:28px;font-weight:bold;color:#7c4040;margin:6px}
 .order{display:block;background:#25D366;color:white;padding:14px;border-radius:18px;text-decoration:none;font-weight:bold}
@@ -33,7 +33,7 @@ footer{text-align:center;color:#ffd78c;padding:25px}
 <p>BE-YOU-TIFUL</p></div>
 <nav><a href="#">Home</a><a href="#shop">Shop</a><a href="#contact">Contact</a></nav>
 </header>
-<section class="hero"><h1>Dresses from P50</h1><p>Sizes: Small - Medium • Tap a dress to see it in 3D</p></section>
+<section class="hero"><h1>Dresses from P50</h1><p>Sizes: Small - Medium</p></section>
 <main class="grid" id="shop"></main>
 <section class="social" id="contact">
 <a class="tiktok" href="https://www.tiktok.com/@amale_atelier?_r=1&_t=ZS-9CfYWxrsJQf" target="_blank">TikTok<br>@amale_atelier</a>
@@ -49,11 +49,9 @@ const dresses=[
 ["Open-Back Midi","P150","dress7.jpg.jpg"],["Cut out mini pink","P50","dress1.jpg.jpg"],
 ["Tie-Waist Mini","P50","dress5.jpg.jpg"],["Side Cut-Out Midi","P75","dress8.jpg.jpg"]];
 document.getElementById("shop").innerHTML=dresses.map(d=>`
-<div class="card" onmousemove="tilt(event,this)" ontouchmove="tilt(event.touches[0],this)" onmouseleave="this.style.transform='none'">
+<div class="card">
 <img src="${d[2]}" alt="${d[0]}"><h3>${d[0]}</h3>
 <p class="sizes">Sizes: Small - Medium</p><p class="price">${d[1]}</p>
 <a class="order" target="_blank" href="https://wa.me/26775740111?text=${encodeURIComponent('Hi Amale Atelier, I want the '+d[0]+' '+d[1]+'. My size and colour is: ')}">Order Now</a>
 </div>`).join("");
-function tilt(e,el){let r=el.getBoundingClientRect();let x=(e.clientX-r.left)/r.width-.5;let y=(e.clientY-r.top)/r.height-.5;
-el.style.transform=`perspective(750px) rotateY(${x*22}deg) rotateX(${-y*22}deg) scale(1.05)`;}
 </script></body></html>
